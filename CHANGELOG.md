@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-11-30, build 4)
+
+### Fixed
+- The dropdown's arrow drifted off the menu-bar icon when the count changed while it was open (reading the last unread thread, for example); it now always points at the icon, and the count updates when the dropdown closes
+
 ## 1.0.0 (2026-11-27, build 3)
 
 ### New

@@ -15,6 +15,8 @@ final class StatusController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     private var settingsTabs: SettingsTabController?
     private var hotKey: HotKey?
     private let popoverBacking = PopoverBacking()
+    /// The count changed while the popover was open; it's drawn when the popover closes.
+    private var badgeDeferred = false
 
     static let compactSize = NSSize(width: 440, height: 680)
     static let expandedSize = NSSize(width: 1120, height: 720)
@@ -63,6 +65,9 @@ final class StatusController: NSObject, NSPopoverDelegate, NSWindowDelegate {
 
     private func updateBadge() {
         guard let button = item.button else { return }
+        // A new count changes the item's width, which would leave the popover's arrow pointing beside the icon.
+        if popover.isShown { badgeDeferred = true; return }
+        badgeDeferred = false
         let count = store.badgeCount
         button.image = Self.icon(hasItems: count > 0)
         let text = store.prefs.showCountInMenuBar && count > 0 ? " \(count)" : ""
@@ -155,10 +160,18 @@ final class StatusController: NSObject, NSPopoverDelegate, NSWindowDelegate {
         }
         resizePopover()
         NSApp.activate()
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        popover.show(relativeTo: Self.iconRect(in: button), of: button, preferredEdge: .minY)
         popover.contentViewController?.view.window?.makeKey()
         installBacking()
         Task { await store.refresh() }
+    }
+
+    /// The icon's part of the button, so the arrow points at the tray, not the middle of the tray and its count.
+    private static func iconRect(in button: NSStatusBarButton) -> NSRect {
+        guard let cell = button.cell as? NSButtonCell else { return button.bounds }
+        let image = cell.imageRect(forBounds: button.bounds)
+        guard image.width > 0 else { return button.bounds }
+        return NSRect(x: image.minX, y: button.bounds.minY, width: image.width, height: button.bounds.height)
     }
 
     func dismiss() {
@@ -184,6 +197,7 @@ final class StatusController: NSObject, NSPopoverDelegate, NSWindowDelegate {
     func popoverDidClose(_ notification: Notification) {
         // Keep selection; drop the detail so the next open starts compact.
         if window?.isVisible != true { store.closeDetail() }
+        if badgeDeferred { updateBadge() }
     }
 
     // MARK: Background opacity
