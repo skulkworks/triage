@@ -38,6 +38,22 @@ Keyboard: j/k move, ↩ open, e or ⌫ done (in the Done tab, move back to the i
 
 GitHub's API can't mark a thread unread or move a done thread back to the inbox, so both work inside the app only. A thread marked unread shows as unread here (and counts in the badge) until you open or read it, but github.com still shows it as read. A thread moved to the inbox stays in the app's inbox until you mark it done again, but github.com still shows it as done. New activity on the thread puts it back in GitHub's inbox anyway.
 
+## Command line
+
+The app's binary doubles as a `triage` command, so scripts and coding agents can get the same list the Inbox tab shows: GitHub's not-done threads, less the ones snoozed in the app, plus the ones moved back to the inbox there. It uses the app's sign-in and reads its saved state, and it never changes that state.
+
+Install it from Settings › General › Command line, which links it into a bin folder on your PATH that you can write to (`~/.local/bin`, `~/bin`, `/opt/homebrew/bin` or `/usr/local/bin`). Without installing, run it by its full path: `/Applications/Triage.app/Contents/MacOS/Triage list`.
+
+```sh
+triage list                                  # the Inbox tab: id, repo#number, state, title (• marks unread)
+triage list unread                           # or saved, snoozed, done
+triage list -f "repo:getgrav/grav is:issue is:open" --json
+triage done 27856793019 27854167263          # mark Done on GitHub
+triage read 27856793019                      # mark read on GitHub
+```
+
+`--json` prints one array with `id`, `repo`, `number`, `type`, `title`, `url`, `reason`, `unread`, `updated_at`, `state` (`open`, `closed`, `merged`, `draft`, `not_planned`, `duplicate`, `answered`), `author`, `labels`, `saved`, `snoozed_until` and `restored` (moved back to the inbox in the app). `-f` takes the same queries as the filter box, and `-n` limits the count. Run `triage help` for the rest.
+
 ## Building
 
 ```sh

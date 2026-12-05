@@ -7,6 +7,12 @@ enum TriageMain {
     static let delegate = AppDelegate()
 
     static func main() {
+        // `triage list`, `triage done …`: answer on the command line and exit, without starting the app.
+        if CLI.wants(CommandLine.arguments) {
+            CLI.reexecIfSymlinked()
+            Task { exit(await CLI.run(CommandLine.arguments)) }
+            dispatchMain()
+        }
         let app = NSApplication.shared
         app.delegate = delegate
         app.setActivationPolicy(.accessory)

@@ -144,8 +144,100 @@ private struct GeneralSettings: View {
                     ForEach(GroupBy.allCases) { Text($0.label).tag($0) }
                 }
             }
+            CommandLineSection()
         }
         .formStyle(.grouped)
+    }
+}
+
+/// Install or remove the `triage` command (a link to the app's binary in a bin folder).
+private struct CommandLineSection: View {
+    private typealias Installer = CommandLineInstaller
+    @State private var path: [String]?
+    @State private var folder = ""
+    @State private var status = Installer.Status.notInstalled
+    @State private var error: String?
+
+    var body: some View {
+        Section {
+            if let path {
+                let folders = Installer.folders(path: path)
+                switch status {
+                case .installed(let link):
+                    LabeledContent("Installed") {
+                        HStack {
+                            Text(tilde(link)).foregroundStyle(.secondary).textSelection(.enabled)
+                            Button("Remove") { remove(link) }
+                        }
+                    }
+                case .otherCopy(let link):
+                    LabeledContent("\(tilde(link)) runs another copy of Triage") {
+                        HStack {
+                            Button("Remove") { remove(link) }
+                            Button("Use This Copy") { install((link as NSString).deletingLastPathComponent) }
+                        }
+                    }
+                case .notInstalled:
+                    Picker("Install in", selection: $folder) {
+                        ForEach(folders) { f in Text(f.onPath ? f.display : "\(f.display) (not on your PATH)").tag(f.path) }
+                    }
+                    LabeledContent("") {
+                        Button("Install \(Installer.name) Command") { install(folder) }
+                            .disabled(folder.isEmpty || Installer.runningFromTemporaryPath)
+                    }
+                }
+                if let error {
+                    Text(error).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+                }
+            } else {
+                LabeledContent("Looking for your bin folders…") { ProgressView().controlSize(.small) }
+            }
+        } header: {
+            Text("Command line")
+        } footer: {
+            Text(footer)
+        }
+        .task { await load() }
+    }
+
+    private var footer: AttributedString {
+        let name = Installer.name
+        var text = "Lets scripts and coding agents read your inbox: `\(name) list --json` prints what the Inbox tab shows, and `\(name) done <id>` marks a thread done. Run `\(name) help` in Terminal for the rest."
+        if Installer.runningFromTemporaryPath { text += " Move Triage to your Applications folder before installing it." }
+        if case .notInstalled = status, let path, Installer.folders(path: path).allSatisfy({ !$0.onPath }) {
+            text += " Add ~/.local/bin to your PATH to run it by name."
+        }
+        return (try? AttributedString(markdown: text)) ?? AttributedString(text)
+    }
+
+    private func tilde(_ path: String) -> String {
+        path.replacingOccurrences(of: NSHomeDirectory(), with: "~", options: .anchored)
+    }
+
+    private func load() async {
+        let path = await Installer.shellPath()
+        self.path = path
+        status = Installer.status(path: path)
+        if folder.isEmpty { folder = Installer.folders(path: path).first?.path ?? "" }
+    }
+
+    private func install(_ folder: String) {
+        do {
+            status = .installed(link: try Installer.install(in: folder))
+            error = nil
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func remove(_ link: String) {
+        do {
+            try Installer.uninstall(link)
+            error = nil
+            if let path { status = Installer.status(path: path) }
+        } catch {
+            self.error = error.localizedDescription
+        }
     }
 }
 

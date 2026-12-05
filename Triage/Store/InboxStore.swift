@@ -585,8 +585,14 @@ final class InboxStore {
         focused = id
         selection = [id]
         Task { await loadDetail(id) }
-        // A cached copy shows straight away; if the thread changed since, it reloads in place.
-        if details[id] != nil { Task { await checkForChanges([id]) } }
+        // A cached copy shows straight away; if the thread changed since, it reloads in place. So it does
+        // when its signed attachment links (private repos) have expired or are about to.
+        if let detail = details[id], let n = notification(id),
+           let expires = ConversationHTML.attachmentsExpire(detail, notification: n), expires < Date().addingTimeInterval(30) {
+            Task { await loadDetail(id, force: true) }
+        } else if details[id] != nil {
+            Task { await checkForChanges([id]) }
+        }
         let ids = orderedIDs
         if let i = ids.firstIndex(of: id) { prefetch([i + 1, i - 1].filter(ids.indices.contains).map { ids[$0] }) }
         if prefs.markReadOnOpen, let n = notification(id), n.unread { markRead([id]) }
@@ -1103,4 +1109,4 @@ final class InboxStore {
 }
 
 /// One aliased repository lookup in a batch query.
-private nonisolated struct AliasRepo: Decodable, Sendable { var issueOrPullRequest: GQLSubject?; var discussion: GQLSubject? }
+nonisolated struct AliasRepo: Decodable, Sendable { var issueOrPullRequest: GQLSubject?; var discussion: GQLSubject? }

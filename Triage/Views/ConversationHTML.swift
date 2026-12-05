@@ -4,17 +4,54 @@ import Foundation
 /// lists, images and mentions look exactly like github.com.
 enum ConversationHTML {
     static func render(_ detail: ThreadDetail, notification n: GHNotification, viewer: String?, lastRead: Date?) -> String {
-        var html = ""
-        switch detail {
-        case .conversation(let s):
-            html = s.__typename == "Discussion" ? discussion(s, viewer: viewer, lastRead: lastRead) : thread(s, n: n, viewer: viewer, lastRead: lastRead)
-        case .release(let r):
-            html = release(r)
-        case .unsupported:
-            html = ""
-        }
+        let html = body(detail, n: n, viewer: viewer, lastRead: lastRead)
         if case .conversation = detail { return page(html, timeline: true) }
         return page(html)
+    }
+
+    private static func body(_ detail: ThreadDetail, n: GHNotification, viewer: String?, lastRead: Date?) -> String {
+        let html = switch detail {
+        case .conversation(let s):
+            s.__typename == "Discussion" ? discussion(s, viewer: viewer, lastRead: lastRead) : thread(s, n: n, viewer: viewer, lastRead: lastRead)
+        case .release(let r):
+            release(r)
+        case .unsupported:
+            ""
+        }
+        return n.repository.private ? html : stableAttachmentLinks(html)
+    }
+
+    // MARK: Attachments
+
+    /// GitHub serves attached images and videos through private-user-images links signed for five minutes
+    /// from when the thread was fetched, so in a cached conversation they soon stop loading. In a public
+    /// repo the attachment's github.com/user-attachments link redirects to a freshly signed copy without
+    /// signing in, so those links are swapped in and never expire. A private repo's attachment link needs a
+    /// github.com session, so private threads keep the signed links and are fetched again once they expire
+    /// (see `attachmentsExpire`).
+    private static let signedLink = try! NSRegularExpression(
+        pattern: #"https://private-user-images\.githubusercontent\.com/\d+/\d+-([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\.\w+\?jwt=[\w.-]+"#)
+    private static let jwtPayload = try! NSRegularExpression(
+        pattern: #"https://private-user-images\.githubusercontent\.com/[^\s"'<>?]+\?jwt=[\w-]+\.([\w-]+)\."#)
+
+    private static func stableAttachmentLinks(_ html: String) -> String {
+        guard html.contains("private-user-images") else { return html }
+        return signedLink.stringByReplacingMatches(in: html, range: NSRange(html.startIndex..., in: html),
+                                                   withTemplate: "https://github.com/user-attachments/assets/$1")
+    }
+
+    /// When the first signed attachment link left in the rendered thread expires, or nil if it has none.
+    static func attachmentsExpire(_ detail: ThreadDetail, notification n: GHNotification) -> Date? {
+        let html = body(detail, n: n, viewer: nil, lastRead: nil)
+        guard html.contains("private-user-images") else { return nil }
+        nonisolated struct Claims: Decodable { var exp: Double }
+        return jwtPayload.matches(in: html, range: NSRange(html.startIndex..., in: html)).compactMap { m -> Date? in
+            guard let r = Range(m.range(at: 1), in: html) else { return nil }
+            var b64 = html[r].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+            b64 += String(repeating: "=", count: (4 - b64.count % 4) % 4)
+            guard let data = Data(base64Encoded: b64), let claims = try? JSONDecoder().decode(Claims.self, from: data) else { return nil }
+            return Date(timeIntervalSince1970: claims.exp)
+        }.min()
     }
 
     // MARK: Issue / PR

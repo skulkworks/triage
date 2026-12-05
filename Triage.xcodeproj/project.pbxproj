@@ -11,6 +11,7 @@
 		1089CCADF54F94EAEB499448 /* InboxPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A640C8540BF76C129E0FBC /* InboxPane.swift */; };
 		1252F3A9213EC030FAC75924 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = DAA1C4F44C25DE164C27E4E5 /* AppIcon.icon */; };
 		12FE2C7C27475F6909595C44 /* LocalState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93236641ECE27DE0F4A53A1A /* LocalState.swift */; };
+		14473249472DE1B735CF8281 /* AttachmentLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CE1A8E23220E077689CEB7D /* AttachmentLinkTests.swift */; };
 		179ADB9A81E7DC57F118D1CA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EA98AFAD65641C43E4C9D597 /* Assets.xcassets */; };
 		1806797DDC6B31AC91D2A0A7 /* Queries.swift in Sources */ = {isa = PBXBuildFile; fileRef = D40297E835965C278EEB7EE6 /* Queries.swift */; };
 		18F9774BEAC0ED52B6800A7A /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = E25BCB383E0BAF1D42A16D38 /* Preferences.swift */; };
@@ -34,9 +35,12 @@
 		AB730197E701BA4F096A9B65 /* InboxStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E4C53093E5307F685D089D /* InboxStore.swift */; };
 		ABE07AD809D3C5815A994394 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8552A669EBCC86DEF52691D4 /* Updater.swift */; };
 		D2BC36F2FA5E6FDEBE41B9BC /* GraphQL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AA7CE553ED09C76CF15FFB /* GraphQL.swift */; };
+		DF8A7CEF1715D5FB08C4A5B1 /* CLI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25C3C48E4CD71E37706AC177 /* CLI.swift */; };
 		E5B1261E8F27AEB179ACAD29 /* NotificationRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C1F56DBE83F81D0331B9BB /* NotificationRow.swift */; };
 		E869838454491402D4C5A69B /* GitHubClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF898FCD94E3CB669FD064B /* GitHubClient.swift */; };
 		E94A5D81546F7482A7AA7C51 /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB54C6E98F4D3F74203C5567 /* Style.swift */; };
+		F181E79E7F3010022B06025F /* CommandLineInstallerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E787E69084390C698157A4 /* CommandLineInstallerTests.swift */; };
+		F6E48BF23F334021A4611D79 /* CommandLineInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBB080D72A43E73F996EF4A /* CommandLineInstaller.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,8 +54,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0CE1A8E23220E077689CEB7D /* AttachmentLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttachmentLinkTests.swift; sourceTree = "<group>"; };
 		1117DC11BE1CD69F366C0EAF /* ConversationHTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationHTML.swift; sourceTree = "<group>"; };
 		17AA7CE553ED09C76CF15FFB /* GraphQL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphQL.swift; sourceTree = "<group>"; };
+		25C3C48E4CD71E37706AC177 /* CLI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CLI.swift; sourceTree = "<group>"; };
 		2E84F2F83994E7EED18D38E9 /* TriageTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TriageTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		392153E08E909B4459D455DC /* ConversationWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationWebView.swift; sourceTree = "<group>"; };
 		3B5B041B536AB86137209401 /* StatusController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusController.swift; sourceTree = "<group>"; };
@@ -72,8 +78,10 @@
 		AA29185C0E5457DBA2CAA1CF /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTest.swift; sourceTree = "<group>"; };
 		ABB33C555A87D3B8C9177863 /* TokenProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenProvider.swift; sourceTree = "<group>"; };
 		B34D3F89461A435220A36EE1 /* Triage.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Triage.entitlements; sourceTree = "<group>"; };
+		C5E787E69084390C698157A4 /* CommandLineInstallerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandLineInstallerTests.swift; sourceTree = "<group>"; };
 		CC05EC9E4FBA22DC3262B6B0 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		CEBAE97DB5E0C37756A31753 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		CEBB080D72A43E73F996EF4A /* CommandLineInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandLineInstaller.swift; sourceTree = "<group>"; };
 		D38A0CADA2501FDC8796DB40 /* DetailPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailPane.swift; sourceTree = "<group>"; };
 		D40297E835965C278EEB7EE6 /* Queries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queries.swift; sourceTree = "<group>"; };
 		DAA1C4F44C25DE164C27E4E5 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -99,6 +107,7 @@
 		2549305B1A233C9E8786D9CB /* App */ = {
 			isa = PBXGroup;
 			children = (
+				25C3C48E4CD71E37706AC177 /* CLI.swift */,
 				8056F3E95161273306BA1260 /* HotKey.swift */,
 				AA29185C0E5457DBA2CAA1CF /* SelfTest.swift */,
 				3B5B041B536AB86137209401 /* StatusController.swift */,
@@ -111,6 +120,8 @@
 		550FA1A576CAB74339EB95FF /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				0CE1A8E23220E077689CEB7D /* AttachmentLinkTests.swift */,
+				C5E787E69084390C698157A4 /* CommandLineInstallerTests.swift */,
 				9CC1807E18F5BECD962CCF48 /* InboxQueryTests.swift */,
 			);
 			path = Tests;
@@ -158,6 +169,7 @@
 		856596893E02C1F55AA8BA2B /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				CEBB080D72A43E73F996EF4A /* CommandLineInstaller.swift */,
 				FFF898FCD94E3CB669FD064B /* GitHubClient.swift */,
 				D40297E835965C278EEB7EE6 /* Queries.swift */,
 				ABB33C555A87D3B8C9177863 /* TokenProvider.swift */,
@@ -306,6 +318,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				14473249472DE1B735CF8281 /* AttachmentLinkTests.swift in Sources */,
+				F181E79E7F3010022B06025F /* CommandLineInstallerTests.swift in Sources */,
 				5FBD01709C744EB990113D9F /* InboxQueryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -314,6 +328,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DF8A7CEF1715D5FB08C4A5B1 /* CLI.swift in Sources */,
+				F6E48BF23F334021A4611D79 /* CommandLineInstaller.swift in Sources */,
 				5F30CE83912B1AD3E0E9EF09 /* Composer.swift in Sources */,
 				9BF8BBEB4B5F3689802BF741 /* ConversationHTML.swift in Sources */,
 				3B6AFE21BF8C6193CB6A8594 /* ConversationWebView.swift in Sources */,
@@ -391,7 +407,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = M5N5FDK55S;
@@ -407,7 +423,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -499,7 +515,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = M5N5FDK55S;
@@ -521,7 +537,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0.1;
+				MARKETING_VERSION = 1.0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
